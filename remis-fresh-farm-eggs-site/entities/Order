@@ -1,0 +1,61 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string",
+      "description": "Full name of the customer"
+    },
+    "customer_email": {
+      "type": "string",
+      "description": "Email address"
+    },
+    "customer_phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "dozens": {
+      "type": "number",
+      "description": "Number of dozens ordered"
+    },
+    "total_price": {
+      "type": "number",
+      "description": "Total price in dollars"
+    },
+    "fulfillment_type": {
+      "type": "string",
+      "enum": [
+        "pickup",
+        "delivery"
+      ],
+      "default": "pickup",
+      "description": "How the order will be fulfilled"
+    },
+    "delivery_address": {
+      "type": "string",
+      "description": "Delivery address if applicable"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "ready",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending",
+      "description": "Order status"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Special instructions"
+    }
+  },
+  "required": [
+    "customer_name",
+    "customer_phone",
+    "dozens",
+    "total_price"
+  ]
+}
